@@ -1,0 +1,39 @@
+vim.opt.statuscolumn = "%{v:lnum}" -- line numbers
+vim.opt.termguicolors = true -- required when using nvim inside another TUI, e.g. zellij
+
+vim.opt.rtp:prepend("~/.local/share/nvim/lazy/lazy.nvim")
+require("lazy").setup( -- plugin manager
+  -- plugins
+  {
+    {
+      "neovim/nvim-lspconfig" --lsp configuration
+    },
+    { 
+      "ThorstenRhau/token" -- neovim theme
+    },
+    {
+      "romus204/tree-sitter-manager.nvim", -- parser for syntax highlighting
+      config = function()
+        require("tree-sitter-manager").setup({
+	  auto_install = true, -- auto install syntax highlighting for new filetypes
+	})
+      end,
+    },
+  }
+)
+
+vim.lsp.config["ruff"] = {
+  cmd = { "ruff", "server" },
+  filetypes = { "python", "py" },
+  root_markers = { "__pycache__", "setup.py", ".git", ".gitignore" }
+}
+
+vim.lsp.config["pyright"] = {
+  cmd = { "pyright-langserver", "--stdio" },
+  filetypes = { "python", "py" },
+  root_markers = { "__pycache__", "setup.py", ".git", ".gitignore" }
+}
+
+vim.lsp.enable("ruff")
+vim.lsp.enable("pyright")
+vim.cmd.colorscheme('token')
