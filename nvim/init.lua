@@ -24,14 +24,23 @@ require("lazy").setup( -- plugin manager
 
 vim.lsp.config["ruff"] = {
   cmd = { "ruff", "server" },
-  filetypes = { "python", "py" },
-  root_markers = { "__pycache__", "setup.py", ".git", ".gitignore" }
-}
+  filetypes = { "python" },
+  root_markers = { 
+    "pyproject.toml",
+    "setup.py",
+    "setup.cfg",
+    ".git"
+  }
 
 vim.lsp.config["pyright"] = {
   cmd = { "pyright-langserver", "--stdio" },
-  filetypes = { "python", "py" },
-  root_markers = { "__pycache__", "setup.py", ".git", ".gitignore" }
+  filetypes = { "python" },
+  root_markers = { 
+    "pyproject.toml",
+    "setup.py",
+    "setup.cfg",
+    ".git"
+  }
 }
 
 vim.lsp.enable("ruff")
