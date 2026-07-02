@@ -18,6 +18,8 @@ make
 cargo install tree-sitter-cli
 git clone https://github.com/folke/lazy.nvim ~/.local/share/nvim/lazy/lazy.nvim
 sudo apt-get install -y -qq libatomic1
+
+# install LSPs
 uv tool install pyright
 uv tool install ruff
 

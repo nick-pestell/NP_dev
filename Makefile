@@ -1,4 +1,4 @@
-~/.config/nvim: ./nvim 
+~/.config/nvim/init.lua: init.lua
 	mkdir -p ~/.config/nvim
-	cp -r ./nvim ~/.config
+	ln -sf $(CURDIR)/init.lua ~/.config/nvim/init.lua
 
