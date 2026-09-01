@@ -7,6 +7,7 @@ CWD=`pwd`
 ARCH=x86_64
 
 ./bootstrap.sh
+. "$HOME/.bashrc"
 git clone https://github.com/neovim/neovim ~/.local/share/neovim && \
 	cd ~/.local/share/neovim && \
 	git checkout stable

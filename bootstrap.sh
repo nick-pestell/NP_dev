@@ -9,3 +9,4 @@ sudo apt-get -y install \
 	git \
 	clang \
 	file
+curl https://sh.rustup.rs -sSf | sh -s -- -y
